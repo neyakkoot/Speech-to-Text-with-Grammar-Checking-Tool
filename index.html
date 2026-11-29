@@ -1,87 +1,130 @@
-<div class="voice-container" style="max-width: 820px; margin: 15px auto; background: #ffffff; padding: 22px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); border: 1px solid #e0e0e0; font-family: 'Noto Sans Tamil', sans-serif;">
-    <h2 style="text-align: center; color: #1a252f; margin-top: 0; margin-bottom: 18px; font-size: 20px;">🎙️ அதிவேக பன்மொழி குரல்வழித் தட்டச்சு &amp; இலக்கணத் திருத்தி</h2>
+<div class="voice-container" style="max-width: 880px; margin: 15px auto; background: #ffffff; padding: 22px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); border: 1px solid #e0e0e0; font-family: 'Noto Sans Tamil', sans-serif;">
+    <h2 style="text-align: center; color: #1a252f; margin-top: 0; margin-bottom: 18px; font-size: 21px;">🎙️ பன்மொழி குரல்வழித் தட்டச்சு, ஆவண வடிவமைப்பு &amp; இலக்கணத் திருத்தி</h2>
 
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #f8f9fa; padding: 12px 16px; border-radius: 8px; border: 1px solid #dee2e6; margin-bottom: 15px;">
-        <div>
-            <label for="lang-select" style="font-weight: bold; font-size: 14px;">மொழி: </label>
-            <select id="lang-select" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #adb5bd; font-size: 14px; background: #fff; cursor: pointer;">
-                <optgroup label="முதன்மை மொழிகள்">
-                    <option value="ta-IN" selected>தமிழ் (இந்தியா)</option>
-                    <option value="ta-LK">தமிழ் (இலங்கை)</option>
-                    <option value="ta-SG">தமிழ் (சிங்கப்பூர்)</option>
-                    <option value="ta-MY">தமிழ் (மலேசியா)</option>
-                    <option value="en-IN">ஆங்கிலம் - English (India)</option>
-                    <option value="en-US">ஆங்கிலம் - English (US)</option>
-                    <option value="en-GB">ஆங்கிலம் - English (UK)</option>
-                </optgroup>
-                <optgroup label="இந்தியாவின் 22 அங்கீகரிக்கப்பட்ட மொழிகள்">
-                    <option value="as-IN">அசாமிய மொழி (Assamese)</option>
-                    <option value="ur-IN">உருது (Urdu)</option>
-                    <option value="or-IN">ஒடியா (Odia)</option>
-                    <option value="kn-IN">கன்னடம் (Kannada)</option>
-                    <option value="ks-IN">காஷ்மீரி (Kashmiri)</option>
-                    <option value="kok-IN">கொங்கணி (Konkani)</option>
-                    <option value="gu-IN">குஜராத்தி (Gujarati)</option>
-                    <option value="sa-IN">சமஸ்கிருதம் (Sanskrit)</option>
-                    <option value="sat-IN">சந்தாலி (Santali)</option>
-                    <option value="sd-IN">சிந்தி (Sindhi)</option>
-                    <option value="ta-IN">தமிழ் (Tamil)</option>
-                    <option value="te-IN">தெலுங்கு (Telugu)</option>
-                    <option value="doi-IN">டோக்ரி (Dogri)</option>
-                    <option value="ne-NP">நேபாளி (Nepali)</option>
-                    <option value="pa-Guru-IN">பஞ்சாபி (Punjabi)</option>
-                    <option value="bn-IN">வங்காளம் (Bengali)</option>
-                    <option value="brx-IN">போடோ (Bodo)</option>
-                    <option value="mr-IN">மராத்தி (Marathi)</option>
-                    <option value="ml-IN">மலையாளம் (Malayalam)</option>
-                    <option value="mni-IN">மணிப்புரி (Manipuri)</option>
-                    <option value="mai-IN">மைதிலி (Maithili)</option>
-                    <option value="hi-IN">இந்தி (Hindi)</option>
-                </optgroup>
-            </select>
+    <!-- மேல் கட்டுப்பாட்டுப் பட்டை: மொழி + ஆவண வடிவம் + நிலை -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #f8f9fa; padding: 14px 16px; border-radius: 8px; border: 1px solid #dee2e6; margin-bottom: 15px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+            <div>
+                <label for="lang-select" style="font-weight: bold; font-size: 13px; display: block; margin-bottom: 3px;">🌐 மொழி:</label>
+                <select id="lang-select" style="padding: 7px 10px; border-radius: 6px; border: 1px solid #adb5bd; font-size: 13px; background: #fff; cursor: pointer;">
+                    <optgroup label="முதன்மை மொழிகள்">
+                        <option value="ta-IN" selected>தமிழ் (இந்தியா)</option>
+                        <option value="ta-LK">தமிழ் (இலங்கை)</option>
+                        <option value="ta-SG">தமிழ் (சிங்கப்பூர்)</option>
+                        <option value="ta-MY">தமிழ் (மலேசியா)</option>
+                        <option value="en-IN">ஆங்கிலம் - English (India)</option>
+                        <option value="en-US">ஆங்கிலம் - English (US)</option>
+                        <option value="en-GB">ஆங்கிலம் - English (UK)</option>
+                    </optgroup>
+                    <optgroup label="இந்தியாவின் 22 அங்கீகரிக்கப்பட்ட மொழிகள்">
+                        <option value="as-IN">அசாமிய மொழி (Assamese)</option>
+                        <option value="ur-IN">உருது (Urdu)</option>
+                        <option value="or-IN">ஒடியா (Odia)</option>
+                        <option value="kn-IN">கன்னடம் (Kannada)</option>
+                        <option value="ks-IN">காஷ்மீரி (Kashmiri)</option>
+                        <option value="kok-IN">கொங்கணி (Konkani)</option>
+                        <option value="gu-IN">குஜராத்தி (Gujarati)</option>
+                        <option value="sa-IN">சமஸ்கிருதம் (Sanskrit)</option>
+                        <option value="sat-IN">சந்தாலி (Santali)</option>
+                        <option value="sd-IN">சிந்தி (Sindhi)</option>
+                        <option value="ta-IN">தமிழ் (Tamil)</option>
+                        <option value="te-IN">தெலுங்கு (Telugu)</option>
+                        <option value="doi-IN">டோக்ரி (Dogri)</option>
+                        <option value="ne-NP">நேபாளி (Nepali)</option>
+                        <option value="pa-Guru-IN">பஞ்சாபி (Punjabi)</option>
+                        <option value="bn-IN">வங்காளம் (Bengali)</option>
+                        <option value="brx-IN">போடோ (Bodo)</option>
+                        <option value="mr-IN">மராத்தி (Marathi)</option>
+                        <option value="ml-IN">மலையாளம் (Malayalam)</option>
+                        <option value="mni-IN">மணிப்புரி (Manipuri)</option>
+                        <option value="mai-IN">மைதிலி (Maithili)</option>
+                        <option value="hi-IN">இந்தி (Hindi)</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div>
+                <label for="doc-format-select" style="font-weight: bold; font-size: 13px; display: block; margin-bottom: 3px;">📑 ஆவண வடிவம் (Format):</label>
+                <select id="doc-format-select" style="padding: 7px 10px; border-radius: 6px; border: 1px solid #007bff; font-size: 13px; background: #eef6ff; color: #004085; font-weight: 600; cursor: pointer;">
+                    <option value="general" selected>பொதுவான தட்டச்சு (General)</option>
+                    <option value="poetry">கவிதை (Poetry)</option>
+                    <option value="story">சிறுகதை (Short Story)</option>
+                    <option value="essay">கட்டுரை (Essay)</option>
+                    <option value="letter">கடிதம் (Letter)</option>
+                    <option value="report">அறிக்கை (Report)</option>
+                    <option value="circular">சுற்றறிக்கை (Circular)</option>
+                    <option value="research_paper">ஆய்வுக்கட்டுரை (Research Paper)</option>
+                    <option value="thesis">ஆய்வு (Thesis / Dissertation)</option>
+                    <option value="book">நூல் (Book / Manuscript)</option>
+                </select>
+            </div>
         </div>
-        <div id="status-text" style="font-size: 14px; font-weight: bold; color: #28a745; padding: 5px 12px; border-radius: 5px; background: #e8f5e9;">🟢 தயாராக உள்ளது...</div>
+
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
+            <label style="font-size: 13px; font-weight: bold; color: #333; cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                <input type="checkbox" id="auto-punct-toggle" checked style="cursor: pointer;"> தானியங்கி நிறுத்தற்குறி
+            </label>
+            <div id="status-text" style="font-size: 13px; font-weight: bold; color: #28a745; padding: 5px 12px; border-radius: 5px; background: #e8f5e9;">🟢 தயாராக உள்ளது...</div>
+        </div>
     </div>
 
+    <!-- மறைமுகச் செய்தி சேமிப்பகம் -->
     <div id="msg-store" style="display:none;"
         data-ready="🟢 தயாராக உள்ளது..."
         data-starting="⏳ மைக்ரோஃபோன் தொடங்குகிறது..."
-        data-recording="🔴 நேரலை ஒலிப்பதிவு... பேசுங்கள் (இடைவெளி விட்டாலும் தொடரும்)"
+        data-recording="🔴 நேரலை ஒலிப்பதிவு... பேசுங்கள்"
         data-stopped="⏹️ நிறுத்தப்பட்டது."
         data-denied="⚠️ மைக்ரோஃபோன் அனுமதி மறுக்கப்பட்டுள்ளது!"
         data-net="⚠️ இணைய இணைப்புப் பிழை."
         data-notsupported="❌ உங்கள் உலாவி ஆதரிக்கவில்லை. Chrome பயன்படுத்தவும்."
-        data-noerror="✅ இலக்கணப் பிழைகள் எதுவும் கண்டறியப்படவில்லை! உரை மிகச் சரியாக உள்ளது."
-        data-fixedall="✅ அனைத்துப் பிழைகளும் தானாகச் சரிசெய்யப்பட்டன!"
-        data-errfound="பிழை"
-        data-sug="சரியான வடிவம்"
+        data-noerror="✅ தொடரமைப்பு மற்றும் நிறுத்தற்குறிகள் மிகச் சரியாக உள்ளன!"
+        data-fixedall="✅ தொடரமைப்பிற்கு ஏற்ப அனைத்துக் குறியீடுகளும் இலக்கணமும் சரிசெய்யப்பட்டன!"
+        data-errfound="திருத்தம்"
         data-apply="சரிசெய்"
-        data-fixallbtn="⚡ அனைத்தையும் ஒரே சொடுக்கில் சரிசெய்"
         data-emptyalert="முதலில் உரையை உள்ளிடவும்!"
         data-copied="உரை வெற்றிகரமாக நகலெடுக்கப்பட்டது!"
-        data-copypaste="உரை நகலெடுக்கப்பட்டது (Copied). திறக்கும் பக்கத்தில் ஒட்டிப் (Paste) பகிரவும்.">
+        data-copypaste="உரை நகலெடுக்கப்பட்டது (Copied). திறக்கும் பக்கத்தில் ஒட்டிப் (Paste) பகிரவும்."
+        data-templateconfirm="தேர்ந்தெடுத்த ஆவண வடிவத்திற்கான மாதிரி அமைப்பை (Template) உரைப் பெட்டியில் சேர்க்கவா? (ஏற்கனவே உள்ள உரைக்குக் கீழே இணையும்)">
     </div>
 
-    <textarea id="voice-output" rows="9" placeholder="மைக்ரோஃபோன் பொத்தானை அழுத்தி பேசத் தொடங்குங்கள்... நீண்ட இடைவெளி விட்டாலும் 'நிறுத்து' பொத்தானை அழுத்தும் வரை தொடர்ந்து தட்டச்சு ஆகும்." style="width: 100%; padding: 14px; font-size: 16px; border: 1px solid #ced4da; border-radius: 8px; resize: vertical; box-sizing: border-box; line-height: 1.6; outline: none; font-family: inherit;"></textarea>
+    <textarea id="voice-output" rows="11" placeholder="மேலே ஆவண வடிவத்தைத் (கவிதை, கடிதம், கட்டுரை, ஆய்வுக்கட்டுரை...) தேர்ந்தெடுத்து, மைக்ரோஃபோன் பொத்தானை அழுத்திப் பேசத் தொடங்குங்கள்..." style="width: 100%; padding: 15px; font-size: 16px; border: 1px solid #ced4da; border-radius: 8px; resize: vertical; box-sizing: border-box; line-height: 1.75; outline: none; font-family: inherit;"></textarea>
 
+    <div style="font-size: 12px; color: #555; margin-top: 6px; background: #f1f3f5; padding: 6px 10px; border-radius: 5px;">
+        💡 <strong>குரல் கட்டளைகள்:</strong> <em>"முற்றுப்புள்ளி" (full stop), "காற்புள்ளி" (comma), "வினாக்குறி" (question mark), "புதிய வரி" (new line), "புதிய பத்தி" (new paragraph)</em>. (<strong>கவிதை</strong> வடிவத்தில் ஒவ்வொரு அடியும் தானாக அடுத்த வரிக்குச் செல்லும்).
+    </div>
+
+    <!-- முதன்மை செயல்பாட்டுப் பொத்தான்கள் -->
     <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
         <button type="button" id="start-btn" style="padding: 10px 16px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; color: white; background-color: #28a745;">🎤 பேசத் தொடங்கு</button>
         <button type="button" id="stop-btn" disabled style="padding: 10px 16px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; color: white; background-color: #dc3545; opacity: 0.5;">⏹️ நிறுத்து</button>
+        <button type="button" id="insert-template-btn" style="padding: 10px 16px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; color: white; background-color: #fd7e14;">📋 வடிவமைப்புச் சட்டகம் இடு</button>
         <button type="button" id="grammar-btn" style="padding: 10px 16px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; color: white; background-color: #6f42c1;">✨ இலக்கணம் சரிபார்</button>
         <button type="button" id="copy-btn" style="padding: 10px 16px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; color: white; background-color: #007bff;">📋 நகலெடு</button>
-        <button type="button" id="download-btn" style="padding: 10px 16px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; color: white; background-color: #17a2b8;">💾 பதிவிறக்கு (.txt)</button>
         <button type="button" id="clear-btn" style="padding: 10px 16px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; color: white; background-color: #6c757d;">🗑️ அழி</button>
     </div>
 
-    <div id="grammar-results" style="margin-top: 20px; padding: 15px; border-radius: 8px; background-color: #fff3cd; border: 1px solid #ffeeba; display: none;">
+    <!-- பல வடிவங்களில் பதிவிறக்கும் பகுதி (Word, Excel, PPT, TXT) -->
+    <div style="margin-top: 18px; padding: 14px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; text-align: center;">
+        <div style="font-size: 14px; font-weight: bold; color: #2c3e50; margin-bottom: 10px;">📥 ஆவணமாகப் பதிவிறக்கவும் (Download As):</div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+            <button type="button" id="dl-word-btn" style="padding: 9px 15px; font-size: 13px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; color: white; background-color: #2b579a;">📘 சொல்லாய்வி (Word .doc)</button>
+            <button type="button" id="dl-excel-btn" style="padding: 9px 15px; font-size: 13px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; color: white; background-color: #217346;">📗 விரிதாள் (Excel .xls)</button>
+            <button type="button" id="dl-ppt-btn" style="padding: 9px 15px; font-size: 13px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; color: white; background-color: #d24726;">📙 நழுவம் (PPT .ppt)</button>
+            <button type="button" id="dl-txt-btn" style="padding: 9px 15px; font-size: 13px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; color: white; background-color: #17a2b8;">📄 உரைக்கோப்பு (.txt)</button>
+        </div>
+    </div>
+
+    <!-- இலக்கண ஆய்வு முடிவுகள் -->
+    <div id="grammar-results" style="margin-top: 18px; padding: 15px; border-radius: 8px; background-color: #fff3cd; border: 1px solid #ffeeba; display: none;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-            <span style="font-weight: bold; color: #856404;">🔍 இலக்கண &amp; எழுத்துப் பிழை ஆய்வு முடிவுகள்:</span>
+            <span style="font-weight: bold; color: #856404;">🔍 தொடரமைப்பு, நிறுத்தற்குறி &amp; இலக்கண ஆய்வு:</span>
             <button type="button" id="fix-all-btn" style="background-color: #6f42c1; color: white; border: none; padding: 6px 12px; font-size: 13px; border-radius: 5px; cursor: pointer; font-weight: bold; display: none;">⚡ அனைத்தையும் ஒரே சொடுக்கில் சரிசெய்</button>
         </div>
         <div id="grammar-list"></div>
     </div>
 
-    <div style="margin-top: 22px; padding-top: 15px; border-top: 1px dashed #ccc; text-align: center;">
+    <!-- சமூக வலைத்தள பகிர்வு -->
+    <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ccc; text-align: center;">
         <div style="font-size: 14px; font-weight: bold; color: #495057; margin-bottom: 10px;">உரையை நேரடியாகப் பகிரவும்:</div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
             <button type="button" data-platform="whatsapp" style="padding: 9px 14px; font-size: 13px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; color: white; background-color: #25D366;">புலனம் (WhatsApp)</button>
@@ -91,6 +134,114 @@
             <button type="button" data-platform="email" style="padding: 9px 14px; font-size: 13px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; color: white; background-color: #EA4335;">மின்னஞ்சல் (Email)</button>
         </div>
     </div>
+</div>
+
+<!-- ஆவண வடிவமைப்பு மாதிரிகள் (Templates) பாதுகாப்பாகச் சேமிக்கப்பட்டுள்ளன -->
+<div id="doc-templates" style="display:none;">
+    <textarea id="tpl-poetry">தலைப்பு: [கவிதையின் தலைப்பு]
+
+</textarea>
+    <textarea id="tpl-story">தலைப்பு: [சிறுகதையின் தலைப்பு]
+எழுதியவர்: [உங்கள் பெயர்]
+
+கதைச்சுருக்கம் / தொடக்கம்:
+</textarea>
+    <textarea id="tpl-essay">தலைப்பு: [கட்டுரையின் தலைப்பு]
+
+1. முன்னுரை:
+
+2. பொருளுரை:
+
+3. முடிவுரை:
+</textarea>
+    <textarea id="tpl-letter">அனுப்புநர்:
+    [பெயர்],
+    [முகவரி].
+
+பெறுநர்:
+    [பதவி / பெயர்],
+    [அலுவலக முகவரி].
+
+நாள்: 
+
+பொருள்: 
+
+மதிப்பிற்குரிய ஐயா / அம்மையீர்,
+
+    வணக்கம். 
+
+        நன்றி.
+
+இப்படிக்கு,
+தங்கள் உண்மையுள்ள,
+[கையொப்பம்]</textarea>
+    <textarea id="tpl-report">அறிக்கைத் தலைப்பு: [அறிக்கையின் தலைப்பு]
+நாள்: 
+இடம்: 
+
+1. அறிக்கையின் நோக்கம்:
+
+2. நிகழ்வு / செயல்பாட்டு விவரம்:
+
+3. கண்டறியப்பட்ட முடிவுகள்:
+
+4. பரிந்துரைகள்:
+
+அறிக்கை சமர்ப்பிப்பவர்:
+[பெயர் & பதவி]</textarea>
+    <textarea id="tpl-circular">[நிறுவனம் / அலுவலகத்தின் பெயர்]
+சுற்றறிக்கை
+
+சுற்றறிக்கை எண்: 
+நாள்: 
+
+பொருள்: 
+
+விவரம்:
+    அனைவருக்கும் தெரிவிப்பது யாதெனில், 
+
+[அலுவலகத் தலைவர் கையொப்பம்]
+நகல்: அனைத்துப் பிரிவுகளுக்கும்.</textarea>
+    <textarea id="tpl-research_paper">ஆய்வுக்கட்டுரைத் தலைப்பு: [தலைப்பு]
+ஆய்வாளர்: [பெயர், துறை, நிறுவனம்]
+
+ஆய்வுச்சுருக்கம் (Abstract):
+
+திறவுச்சொற்கள் (Keywords): 
+
+1. அறிமுகம் (Introduction):
+
+2. ஆய்வு நோக்கமும் முறைமையும் (Methodology):
+
+3. தரவுப் பகுப்பாய்வு (Analysis & Discussion):
+
+4. முடிவுரை (Conclusion):
+
+5. துணைநூற்பட்டியல் / மேற்கோள்கள் (References):</textarea>
+    <textarea id="tpl-thesis">ஆய்வேட்டின் தலைப்பு: [முழுத் தலைப்பு]
+ஆய்வாளர்: [பெயர்]
+நெறியாளர்: [பெயர்]
+
+ஆய்வுச் சுருக்கம்:
+
+இயல் - 1: அறிமுகம்
+இயல் - 2: முந்தைய ஆய்வுகள் மீளாய்வு
+இயல் - 3: ஆய்வு முறைமை
+இயல் - 4: தரவுப் பகுப்பாய்வும் விளக்கமும்
+இயல் - 5: தொகுப்புரையும் முடிவுரையும்
+
+துணைநூற்பட்டியல்:</textarea>
+    <textarea id="tpl-book">நூல் தலைப்பு: [நூலின் பெயர்]
+நூலாசிரியர்: [உங்கள் பெயர்]
+
+பதிப்புரை / முன்னுரை:
+
+பொருளடக்கம்:
+1. 
+2. 
+
+இயல் - 1:
+</textarea>
 </div>
 
 <script>
@@ -106,6 +257,9 @@ document.addEventListener("DOMContentLoaded", function() {
     var startBtn = document.getElementById('start-btn');
     var stopBtn = document.getElementById('stop-btn');
     var langSelect = document.getElementById('lang-select');
+    var docFormatSelect = document.getElementById('doc-format-select');
+    var insertTemplateBtn = document.getElementById('insert-template-btn');
+    var autoPunctToggle = document.getElementById('auto-punct-toggle');
     var grammarBtn = document.getElementById('grammar-btn');
     var fixAllBtn = document.getElementById('fix-all-btn');
     var grammarResults = document.getElementById('grammar-results');
@@ -116,6 +270,111 @@ document.addEventListener("DOMContentLoaded", function() {
         statusText.innerHTML = msg;
         statusText.style.color = color;
         statusText.style.backgroundColor = bg;
+    }
+
+    // ஆவண வடிவமைப்புச் சட்டகத்தை (Template) உள்ளிடுதல்
+    function applyDocumentTemplate(forceInsert) {
+        var format = docFormatSelect.value;
+        if (format === 'general') return;
+        var tplEl = document.getElementById('tpl-' + format);
+        if (!tplEl) return;
+        var tplText = tplEl.value;
+
+        if (outputBox.value.trim() === '' || forceInsert) {
+            if (outputBox.value.trim() !== '') {
+                outputBox.value = outputBox.value.trim() + '\n\n' + tplText;
+            } else {
+                outputBox.value = tplText;
+            }
+            finalTranscript = outputBox.value;
+            outputBox.focus();
+            outputBox.scrollTop = outputBox.scrollHeight;
+        }
+    }
+
+    docFormatSelect.addEventListener('change', function() {
+        var format = docFormatSelect.value;
+        if (format !== 'general') {
+            if (outputBox.value.trim() === '') {
+                applyDocumentTemplate(true);
+            } else if (confirm(msgStore.templateconfirm)) {
+                applyDocumentTemplate(true);
+            }
+        }
+    });
+
+    insertTemplateBtn.addEventListener('click', function() {
+        if (docFormatSelect.value === 'general') {
+            alert("முதலில் மேலே உள்ள பட்டியலில் ஏதேனும் ஒரு ஆவண வடிவத்தை (கவிதை, கடிதம், கட்டுரை...) தேர்ந்தெடுக்கவும்!");
+            return;
+        }
+        applyDocumentTemplate(true);
+    });
+
+    // குரல்வழி நிறுத்தற்குறி & ஆவண வடிவமைப்புக்கு ஏற்ற வரி அமைப்பு
+    function formatSpokenSegment(segment, langCode) {
+        var text = segment.trim();
+        if (!text) return '';
+        var docMode = docFormatSelect.value;
+
+        // 1. குரல் கட்டளைகளைக் குறியீடுகளாக மாற்றுதல்
+        text = text
+            .replace(/\s*(முற்றுப்புள்ளி|புள்ளி|full stop|period)\s*/gi, '. ')
+            .replace(/\s*(காற்புள்ளி|கமா|comma)\s*/gi, ', ')
+            .replace(/\s*(அரைப்புள்ளி|semicolon)\s*/gi, '; ')
+            .replace(/\s*(முக்காற்புள்ளி|colon)\s*/gi, ': ')
+            .replace(/\s*(வினாக்குறி|கேள்விக்குறி|question mark)\s*/gi, '? ')
+            .replace(/\s*(வியப்புக்குறி|ஆச்சரியக்குறி|exclamation mark|exclamation point)\s*/gi, '! ')
+            .replace(/\s*(புதிய பத்தி|new paragraph)\s*/gi, '\n\n')
+            .replace(/\s*(புதிய வரி|அடுத்த வரி|new line)\s*/gi, '\n');
+
+        // 2. கவிதை வடிவமாக இருந்தால் ஒவ்வொரு அடியையும் தனி வரியில் அமைத்தல்
+        if (docMode === 'poetry') {
+            var line = text.trim();
+            if (langCode.startsWith('en-')) {
+                line = line.charAt(0).toUpperCase() + line.slice(1);
+            }
+            return line + '\n';
+        }
+
+        // 3. தானியங்கி நிறுத்தற்குறி
+        if (autoPunctToggle && autoPunctToggle.checked) {
+            var trimmed = text.trim();
+            if (trimmed.length > 0 && !/[.,!?;:।]$/.test(trimmed) && !text.endsWith('\n')) {
+                if (langCode.startsWith('ta-')) {
+                    var isTamilQuestion = /(ஏன்|எதற்கு|எப்படி|எங்கே|எங்கு|யார்|என்ன|எத்தனை|எப்போது|எவ்வளவு|எது|எவை|முடியுமா|இருக்கிறதா|உள்ளதா|இல்லையா|வருமா|ஆகுமா|தானே|அல்லவா)$/.test(trimmed) ||
+                                          /^(ஏன்|எதற்கு|எப்படி|எங்கே|யார்|என்ன|எத்தனை|எப்போது)\b/.test(trimmed);
+                    var isTamilExclamation = /^(ஆஹா|ஐயோ|அடடே|அடடா|வாழ்த்துக்கள்|நன்றி|அருமை|சபாஷ்|ஓகோ)\b/.test(trimmed) ||
+                                             /(வாழ்த்துக்கள்|நன்றி|அருமை)$/.test(trimmed);
+
+                    if (isTamilQuestion) {
+                        text = trimmed + '? ';
+                    } else if (isTamilExclamation) {
+                        text = trimmed + '! ';
+                    } else {
+                        text = trimmed + '. ';
+                    }
+                } else if (langCode.startsWith('en-')) {
+                    trimmed = trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+                    var isEngQuestion = /^(what|why|how|where|when|who|whom|whose|which|is|are|am|was|were|do|does|did|can|could|will|would|shall|should|have|has|had)\b/i.test(trimmed);
+                    var isEngExclamation = /^(wow|amazing|great|congratulations|thank you|thanks|oh|alas|bravo)\b/i.test(trimmed);
+
+                    if (isEngQuestion) {
+                        text = trimmed + '? ';
+                    } else if (isEngExclamation) {
+                        text = trimmed + '! ';
+                    } else {
+                        text = trimmed + '. ';
+                    }
+                } else {
+                    var endChar = (langCode === 'hi-IN' || langCode === 'ne-NP' || langCode === 'mr-IN' || langCode === 'sa-IN') ? '। ' : '. ';
+                    text = trimmed + endChar;
+                }
+            }
+        }
+
+        text = text.replace(/\s+([.,!?;:।])/g, '$1');
+        return text;
     }
 
     var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -145,7 +404,11 @@ document.addEventListener("DOMContentLoaded", function() {
                     if (finalTranscript.length > 0 && !finalTranscript.endsWith(' ') && !finalTranscript.endsWith('\n')) {
                         finalTranscript += ' ';
                     }
-                    finalTranscript += transcript.trim() + ' ';
+                    var formatted = formatSpokenSegment(transcript, langSelect.value);
+                    finalTranscript += formatted;
+                    if (!finalTranscript.endsWith(' ') && !finalTranscript.endsWith('\n')) {
+                        finalTranscript += ' ';
+                    }
                 } else {
                     interimTranscript += transcript;
                 }
@@ -156,9 +419,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         rec.onerror = function(event) {
             isEngineRunning = false;
-            if (event.error === 'no-speech' || event.error === 'aborted') {
-                return;
-            }
+            if (event.error === 'no-speech' || event.error === 'aborted') return;
             if (event.error === 'not-allowed') {
                 shouldBeRecording = false;
                 updateStatus(msgStore.denied, "#721c24", "#f8d7da");
@@ -256,90 +517,186 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 
-    // உள்ளமைக்கப்பட்ட ஆஃப்லைன் இலக்கண & எழுத்துப் பிழை விதிகள்
+    // ==========================================
+    // பதிவிறக்க வசதிகள்: Word, Excel, PPT, TXT
+    // ==========================================
+    function triggerDownload(blob, filename) {
+        var link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    // 1. சொல்லாய்வி (Word .doc) பதிவிறக்கம்
+    document.getElementById('dl-word-btn').addEventListener('click', function() {
+        var text = outputBox.value.trim();
+        if (!text) { alert(msgStore.emptyalert); return; }
+
+        var formatName = docFormatSelect.options[docFormatSelect.selectedIndex].text;
+        var paragraphs = text.split('\n').map(function(line) {
+            if (line.trim() === '') return '<p>&nbsp;</p>';
+            return '<p style="margin: 0 0 10pt 0; line-height: 1.6; font-size: 12pt;">' + escapeHtml(line) + '</p>';
+        }).join('');
+
+        var wordHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+            '<head><meta charset="utf-8"><title>' + escapeHtml(formatName) + '</title>' +
+            '<style>body { font-family: "Latha", "Noto Sans Tamil", "Calibri", sans-serif; }</style></head>' +
+            '<body>' + paragraphs + '</body></html>';
+
+        var blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+        triggerDownload(blob, docFormatSelect.value + '-document.doc');
+    });
+
+    // 2. விரிதாள் (Excel .xls) பதிவிறக்கம்
+    document.getElementById('dl-excel-btn').addEventListener('click', function() {
+        var text = outputBox.value.trim();
+        if (!text) { alert(msgStore.emptyalert); return; }
+
+        var lines = text.split('\n').filter(function(l) { return l.trim() !== ''; });
+        var rowsHtml = '<tr style="background-color:#217346; color:#ffffff; font-weight:bold;"><th>வ.எண் (S.No)</th><th>உள்ளடக்கம் (Content)</th></tr>';
+        
+        lines.forEach(function(line, index) {
+            rowsHtml += '<tr><td style="text-align:center;">' + (index + 1) + '</td><td>' + escapeHtml(line) + '</td></tr>';
+        });
+
+        var excelHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
+            '<head><meta charset="utf-8"></head>' +
+            '<body><table border="1" style="border-collapse:collapse; font-family:Noto Sans Tamil, sans-serif; font-size:11pt;">' + rowsHtml + '</table></body></html>';
+
+        var blob = new Blob(['\ufeff', excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+        triggerDownload(blob, docFormatSelect.value + '-sheet.xls');
+    });
+
+    // 3. நழுவம் (PowerPoint .ppt) பதிவிறக்கம்
+    document.getElementById('dl-ppt-btn').addEventListener('click', function() {
+        var text = outputBox.value.trim();
+        if (!text) { alert(msgStore.emptyalert); return; }
+
+        // இரட்டை வரி இடைவெளி அல்லது பத்திகள் வாரியாக நழுவங்களைப் பிரித்தல்
+        var blocks = text.split(/\n\s*\n/).filter(function(b) { return b.trim() !== ''; });
+        if (blocks.length === 1) {
+            // ஒரே பத்தியாக இருந்தால் ஒவ்வொரு 3 வரிகளையும் ஒரு நழுவமாகப் பிரித்தல்
+            var lines = text.split('\n').filter(function(l) { return l.trim() !== ''; });
+            blocks = [];
+            for (var i = 0; i < lines.length; i += 3) {
+                blocks.push(lines.slice(i, i + 3).join('\n'));
+            }
+        }
+
+        var slidesHtml = '';
+        blocks.forEach(function(block, idx) {
+            var slideLines = block.split('\n');
+            var slideTitle = slideLines[0];
+            var slideBody = slideLines.slice(1).join('<br/>') || slideLines[0];
+            if (slideLines.length === 1) {
+                slideTitle = 'நழுவம் (Slide) ' + (idx + 1);
+            }
+
+            slidesHtml += '<div style="width:720pt; height:405pt; border:2pt solid #d24726; padding:30pt; margin-bottom:20pt; background:#ffffff; page-break-after:always; font-family:Noto Sans Tamil, sans-serif;">' +
+                '<h2 style="color:#d24726; font-size:22pt; border-bottom:1pt solid #ccc; padding-bottom:8pt;">' + escapeHtml(slideTitle) + '</h2>' +
+                '<div style="font-size:16pt; line-height:1.6; color:#222; margin-top:15pt;">' + slideBody.split('<br/>').map(escapeHtml).join('<br/>') + '</div>' +
+                '<div style="font-size:10pt; color:#888; margin-top:30pt; text-align:right;">நழுவம் ' + (idx + 1) + ' / ' + blocks.length + '</div>' +
+                '</div>';
+        });
+
+        var pptHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:p="urn:schemas-microsoft-com:office:powerpoint" xmlns="http://www.w3.org/TR/REC-html40">' +
+            '<head><meta charset="utf-8"><title>Presentation</title></head>' +
+            '<body>' + slidesHtml + '</body></html>';
+
+        var blob = new Blob(['\ufeff', pptHtml], { type: 'application/vnd.ms-powerpoint;charset=utf-8' });
+        triggerDownload(blob, docFormatSelect.value + '-presentation.ppt');
+    });
+
+    // 4. சாதாரண உரைக்கோப்பு (.txt) பதிவிறக்கம்
+    document.getElementById('dl-txt-btn').addEventListener('click', function() {
+        var text = outputBox.value.trim();
+        if (!text) { alert(msgStore.emptyalert); return; }
+        var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        triggerDownload(blob, docFormatSelect.value + '-document.txt');
+    });
+
+    // ==========================================
+    // இலக்கணம் & தொடரமைப்புச் சரிபார்ப்பு
+    // ==========================================
     var englishRules = [
         { regex: /\b(i)\b/g, replace: "I", desc: "Pronoun 'I' must be capitalized" },
-        { regex: /\b(I|you|we|they)\s+goes\b/gi, replace: "$1 go", desc: "Subject-verb agreement (use 'go' instead of 'goes')" },
-        { regex: /\b(he|she|it)\s+go\b/gi, replace: "$1 goes", desc: "Subject-verb agreement (use 'goes' instead of 'go')" },
-        { regex: /\b(he|she|it|I)\s+were\b/gi, replace: "$1 was", desc: "Subject-verb agreement (use 'was' instead of 'were')" },
-        { regex: /\b(you|we|they)\s+was\b/gi, replace: "$1 were", desc: "Subject-verb agreement (use 'were' instead of 'was')" },
-        { regex: /\b(he|she|it)\s+have\b/gi, replace: "$1 has", desc: "Subject-verb agreement (use 'has' instead of 'have')" },
-        { regex: /\b(I|you|we|they)\s+has\b/gi, replace: "$1 have", desc: "Subject-verb agreement (use 'have' instead of 'has')" },
+        { regex: /\b(I|you|we|they)\s+goes\b/gi, replace: "$1 go", desc: "Subject-verb agreement ('go' instead of 'goes')" },
+        { regex: /\b(he|she|it)\s+go\b/gi, replace: "$1 goes", desc: "Subject-verb agreement ('goes' instead of 'go')" },
+        { regex: /\b(he|she|it|I)\s+were\b/gi, replace: "$1 was", desc: "Subject-verb agreement ('was' instead of 'were')" },
+        { regex: /\b(you|we|they)\s+was\b/gi, replace: "$1 were", desc: "Subject-verb agreement ('were' instead of 'was')" },
+        { regex: /\b(he|she|it)\s+have\b/gi, replace: "$1 has", desc: "Subject-verb agreement ('has' instead of 'have')" },
+        { regex: /\b(I|you|we|they)\s+has\b/gi, replace: "$1 have", desc: "Subject-verb agreement ('have' instead of 'has')" },
         { regex: /\b(did|didn't|did not)\s+went\b/gi, replace: "$1 go", desc: "Use base verb 'go' after 'did'" },
-        { regex: /\b(did|didn't|did not)\s+came\b/gi, replace: "$1 come", desc: "Use base verb 'come' after 'did'" },
-        { regex: /\b(did|didn't|did not)\s+ate\b/gi, replace: "$1 eat", desc: "Use base verb 'eat' after 'did'" },
-        { regex: /\b(did|didn't|did not)\s+saw\b/gi, replace: "$1 see", desc: "Use base verb 'see' after 'did'" },
         { regex: /\ba\s+([aeiouAEIOU][a-zA-Z]*)\b/g, replace: "an $1", desc: "Use 'an' before a vowel sound" },
         { regex: /\ban\s+([bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ][a-zA-Z]*)\b/g, replace: "a $1", desc: "Use 'a' before a consonant sound" },
         { regex: /\b(\w+)\s+\1\b/gi, replace: "$1", desc: "Duplicate word removed" },
-        { regex: /\bteh\b/gi, replace: "the", desc: "Spelling mistake ('teh' -> 'the')" },
-        { regex: /\brecieve\b/gi, replace: "receive", desc: "Spelling mistake ('recieve' -> 'receive')" },
-        { regex: /\bseperate\b/gi, replace: "separate", desc: "Spelling mistake ('seperate' -> 'separate')" },
-        { regex: /\bdefinately\b/gi, replace: "definitely", desc: "Spelling mistake ('definately' -> 'definitely')" },
-        { regex: /\boccured\b/gi, replace: "occurred", desc: "Spelling mistake ('occured' -> 'occurred')" },
-        { regex: /\buntill\b/gi, replace: "until", desc: "Spelling mistake ('untill' -> 'until')" },
-        { regex: /\bbecuase\b/gi, replace: "because", desc: "Spelling mistake ('becuase' -> 'because')" },
-        { regex: /\btommorow\b/gi, replace: "tomorrow", desc: "Spelling mistake ('tommorow' -> 'tomorrow')" },
-        { regex: /\bgoverment\b/gi, replace: "government", desc: "Spelling mistake ('goverment' -> 'government')" },
-        { regex: /\benviroment\b/gi, replace: "environment", desc: "Spelling mistake ('enviroment' -> 'environment')" },
-        { regex: /\bwich\b/gi, replace: "which", desc: "Spelling mistake ('wich' -> 'which')" },
-        { regex: /\bthier\b/gi, replace: "their", desc: "Spelling mistake ('thier' -> 'their')" },
-        { regex: /\byour\s+welcome\b/gi, replace: "you're welcome", desc: "Grammar: use 'you're' (you are)" },
-        { regex: /\bshould\s+of\b/gi, replace: "should have", desc: "Grammar: use 'should have' instead of 'should of'" },
-        { regex: /\bcould\s+of\b/gi, replace: "could have", desc: "Grammar: use 'could have' instead of 'could of'" },
-        { regex: /\bwould\s+of\b/gi, replace: "would have", desc: "Grammar: use 'would have' instead of 'would of'" }
+        { regex: /\bteh\b/gi, replace: "the", desc: "Spelling ('teh' -> 'the')" },
+        { regex: /\brecieve\b/gi, replace: "receive", desc: "Spelling ('recieve' -> 'receive')" },
+        { regex: /\bseperate\b/gi, replace: "separate", desc: "Spelling ('seperate' -> 'separate')" },
+        { regex: /\bdefinately\b/gi, replace: "definitely", desc: "Spelling ('definately' -> 'definitely')" }
     ];
 
     var currentFixes = [];
 
     function analyzeGrammar() {
         var text = outputBox.value.trim();
-        if (!text) {
-            alert(msgStore.emptyalert);
-            return;
-        }
+        if (!text) { alert(msgStore.emptyalert); return; }
 
         currentFixes = [];
         var selectedLang = langSelect.value;
         var isEnglish = selectedLang.startsWith('en-');
+        var isTamil = selectedLang.startsWith('ta-');
 
-        // 1. பொதுவான நிறுத்தற்குறி & இடைவெளி விதிகள் (அனைத்து மொழிகளுக்கும்)
-        if (/\s{2,}/.test(text)) {
+        if (/[ \t]{2,}/.test(text)) {
             currentFixes.push({
-                wrong: "இரட்டை இடைவெளிகள் (Double Spaces)",
-                correct: "ஒற்றை இடைவெளி",
-                desc: "வார்த்தைகளுக்கு இடையே உள்ள தேவையற்ற கூடுதல் இடைவெளிகள்",
-                applyFn: function(str) { return str.replace(/\s{2,}/g, ' '); }
+                wrong: "கூடுதல் இடைவெளிகள்",
+                correct: "சீரான ஒற்றை இடைவெளி",
+                desc: "வார்த்தைகளுக்கு இடையே உள்ள தேவையற்ற இடைவெளிகளைச் சீரமைத்தல்",
+                applyFn: function(str) { return str.replace(/[ \t]{2,}/g, ' '); }
             });
         }
-        if (/\s+([.,!?;:])/.test(text)) {
+
+        if (/\s+([.,!?;:।])/.test(text) || /([.,!?;:।])([^\s\n"'])/.test(text)) {
             currentFixes.push({
-                wrong: "நிறுத்தற்குறிக்கு முன் இடைவெளி",
-                correct: "நிறுத்தற்குறியை ஒட்டி அமைத்தல்",
-                desc: "முற்றுப்புள்ளி, கமா போன்றவற்றிற்கு முன் இடைவெளி இருக்கக்கூடாது",
-                applyFn: function(str) { return str.replace(/\s+([.,!?;:])/g, '$1'); }
+                wrong: "நிறுத்தற்குறி இடைவெளிப் பிழை",
+                correct: "குறியீட்டிற்குப் பின் இடைவெளி",
+                desc: "நிறுத்தற்குறிக்கு முன் இடைவெளியை நீக்கி, பின்னால் இடைவெளி சேர்த்தல்",
+                applyFn: function(str) {
+                    return str.replace(/\s+([.,!?;:।])/g, '$1').replace(/([.,!?;:।])([^\s\n"'])/g, '$1 $2');
+                }
             });
         }
-        if (!/[.!?।]$/.test(text)) {
+
+        if (isTamil) {
+            var tamilConjRegex = /([^,\n])\s+(ஆனால்|எனவே|ஆகவே|மேலும்|இருப்பினும்|அதாவது|அதேபோல்)\b/g;
+            if (tamilConjRegex.test(text)) {
+                currentFixes.push({
+                    wrong: "இணைப்புச் சொல்லுக்கு முன் காற்புள்ளி இல்லை",
+                    correct: ", ஆனால் / , எனவே / , மேலும்",
+                    desc: "தொடரமைப்பு விதிப்படி இடைச்சொற்களுக்கு முன் காற்புள்ளி (,) சேர்த்தல்",
+                    applyFn: function(str) {
+                        return str.replace(/([^,\n])\s+(ஆனால்|எனவே|ஆகவே|மேலும்|இருப்பினும்|அதாவது|அதேபோல்)\b/g, '$1, $2');
+                    }
+                });
+            }
+        }
+
+        if (docFormatSelect.value !== 'poetry' && !/[.!?।:]$/.test(text)) {
             currentFixes.push({
-                wrong: "முற்றுப்புள்ளி இல்லை",
+                wrong: "இறுதி நிறுத்தற்குறி இல்லை",
                 correct: text.slice(-10) + ".",
                 desc: "வாக்கியத்தின் இறுதியில் முற்றுப்புள்ளி (.) சேர்த்தல்",
                 applyFn: function(str) { return str.trim() + '.'; }
             });
         }
 
-        // 2. ஆங்கில இலக்கண & எழுத்துப் பிழை விதிகள்
         if (isEnglish) {
-            if (/^[a-z]/.test(text)) {
-                currentFixes.push({
-                    wrong: text.charAt(0) + "...",
-                    correct: text.charAt(0).toUpperCase() + "...",
-                    desc: "வாக்கியத்தின் முதல் எழுத்து பெரிய எழுத்தாக (Capital) இருக்க வேண்டும்",
-                    applyFn: function(str) { return str.charAt(0).toUpperCase() + str.slice(1); }
-                });
-            }
-
             englishRules.forEach(function(rule) {
                 var match = text.match(rule.regex);
                 if (match) {
@@ -393,9 +750,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     fixAllBtn.addEventListener('click', function() {
         var text = outputBox.value;
-        currentFixes.forEach(function(fix) {
-            text = fix.applyFn(text);
-        });
+        currentFixes.forEach(function(fix) { text = fix.applyFn(text); });
         outputBox.value = text;
         finalTranscript = text + ' ';
         fixAllBtn.style.display = "none";
@@ -408,16 +763,6 @@ document.addEventListener("DOMContentLoaded", function() {
         navigator.clipboard.writeText(text).then(function() {
             alert(msgStore.copied);
         });
-    });
-
-    document.getElementById('download-btn').addEventListener('click', function() {
-        var text = outputBox.value.trim();
-        if (!text) { alert(msgStore.emptyalert); return; }
-        var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-        var link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = "voice-typing-document.txt";
-        link.click();
     });
 
     document.getElementById('clear-btn').addEventListener('click', function() {
