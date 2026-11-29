@@ -1,5 +1,5 @@
-<div class="voice-container" style="max-width: 800px; margin: 15px auto; background: #ffffff; padding: 22px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); border: 1px solid #e0e0e0; font-family: 'Noto Sans Tamil', sans-serif;">
-    <h2 style="text-align: center; color: #1a252f; margin-top: 0; margin-bottom: 18px; font-size: 20px;">🎙️ பன்மொழி குரல்வழித் தட்டச்சு &amp; இலக்கணத் திருத்தி</h2>
+<div class="voice-container" style="max-width: 820px; margin: 15px auto; background: #ffffff; padding: 22px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); border: 1px solid #e0e0e0; font-family: 'Noto Sans Tamil', sans-serif;">
+    <h2 style="text-align: center; color: #1a252f; margin-top: 0; margin-bottom: 18px; font-size: 20px;">🎙️ அதிவேக பன்மொழி குரல்வழித் தட்டச்சு &amp; இலக்கணத் திருத்தி</h2>
 
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #f8f9fa; padding: 12px 16px; border-radius: 8px; border: 1px solid #dee2e6; margin-bottom: 15px;">
         <div>
@@ -12,6 +12,7 @@
                     <option value="ta-MY">தமிழ் (மலேசியா)</option>
                     <option value="en-IN">ஆங்கிலம் - English (India)</option>
                     <option value="en-US">ஆங்கிலம் - English (US)</option>
+                    <option value="en-GB">ஆங்கிலம் - English (UK)</option>
                 </optgroup>
                 <optgroup label="இந்தியாவின் 22 அங்கீகரிக்கப்பட்ட மொழிகள்">
                     <option value="as-IN">அசாமிய மொழி (Assamese)</option>
@@ -28,7 +29,7 @@
                     <option value="te-IN">தெலுங்கு (Telugu)</option>
                     <option value="doi-IN">டோக்ரி (Dogri)</option>
                     <option value="ne-NP">நேபாளி (Nepali)</option>
-                    <option value="pa-IN">பஞ்சாபி (Punjabi)</option>
+                    <option value="pa-Guru-IN">பஞ்சாபி (Punjabi)</option>
                     <option value="bn-IN">வங்காளம் (Bengali)</option>
                     <option value="brx-IN">போடோ (Bodo)</option>
                     <option value="mr-IN">மராத்தி (Marathi)</option>
@@ -39,14 +40,14 @@
                 </optgroup>
             </select>
         </div>
-        <div id="status-text" style="font-size: 14px; font-weight: bold; color: #28a745; padding: 5px 12px; border-radius: 5px; background: #e8f5e9;">தயாராக உள்ளது...</div>
+        <div id="status-text" style="font-size: 14px; font-weight: bold; color: #28a745; padding: 5px 12px; border-radius: 5px; background: #e8f5e9;">🟢 தயாராக உள்ளது...</div>
     </div>
 
-    <!-- நிலைத் தகவல்களைச் சிதையாமல் சேமிக்க மறைமுகப் பெட்டி -->
     <div id="msg-store" style="display:none;"
         data-ready="🟢 தயாராக உள்ளது..."
         data-starting="⏳ மைக்ரோஃபோன் தொடங்குகிறது..."
-        data-recording="🔴 ஒலிப்பதிவு ஆகிறது... பேசுங்கள்"
+        data-recording="🔴 நேரலை ஒலிப்பதிவு... பேசுங்கள் (இடைவெளி விட்டாலும் தொடரும்)"
+        data-paused="⏸️ இடைவெளி... தொடர்ந்து பேசுங்கள்"
         data-stopped="⏹️ நிறுத்தப்பட்டது."
         data-denied="⚠️ மைக்ரோஃபோன் அனுமதி மறுக்கப்பட்டுள்ளது!"
         data-net="⚠️ இணைய இணைப்புப் பிழை."
@@ -62,7 +63,7 @@
         data-copypaste="உரை நகலெடுக்கப்பட்டது (Copied). திறக்கும் பக்கத்தில் ஒட்டிப் (Paste) பகிரவும்.">
     </div>
 
-    <textarea id="voice-output" rows="8" placeholder="மைக்ரோஃபோன் பொத்தானை அழுத்தி பேசத் தொடங்குங்கள் அல்லது நேரடியாகத் தட்டச்சு செய்யுங்கள்..." style="width: 100%; padding: 14px; font-size: 16px; border: 1px solid #ced4da; border-radius: 8px; resize: vertical; box-sizing: border-box; line-height: 1.6; outline: none; font-family: inherit;"></textarea>
+    <textarea id="voice-output" rows="9" placeholder="மைக்ரோஃபோன் பொத்தானை அழுத்தி பேசத் தொடங்குங்கள்... நீண்ட இடைவெளி விட்டாலும் 'நிறுத்து' பொத்தானை அழுத்தும் வரை தொடர்ந்து தட்டச்சு ஆகும்." style="width: 100%; padding: 14px; font-size: 16px; border: 1px solid #ced4da; border-radius: 8px; resize: vertical; box-sizing: border-box; line-height: 1.6; outline: none; font-family: inherit;"></textarea>
 
     <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
         <button type="button" id="start-btn" style="padding: 10px 16px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; color: white; background-color: #28a745;">🎤 பேசத் தொடங்கு</button>
@@ -94,8 +95,10 @@
 //<![CDATA[
 document.addEventListener("DOMContentLoaded", function() {
     var recognition = null;
-    var isRecording = false;
+    var shouldBeRecording = false;
+    var isEngineRunning = false;
     var finalTranscript = '';
+    var watchdogTimer = null;
 
     var outputBox = document.getElementById('voice-output');
     var statusText = document.getElementById('status-text');
@@ -115,17 +118,16 @@ document.addEventListener("DOMContentLoaded", function() {
 
     var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    if (!SpeechRecognition) {
-        updateStatus(msgStore.notsupported, "#721c24", "#f8d7da");
-        startBtn.disabled = true;
-        startBtn.style.opacity = "0.5";
-    } else {
-        recognition = new SpeechRecognition();
-        recognition.continuous = true;
-        recognition.interimResults = true;
+    function createRecognitionInstance() {
+        if (!SpeechRecognition) return null;
+        var rec = new SpeechRecognition();
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+        rec.lang = langSelect.value;
 
-        recognition.onstart = function() {
-            isRecording = true;
+        rec.onstart = function() {
+            isEngineRunning = true;
             updateStatus(msgStore.recording, "#dc3545", "#f8d7da");
             startBtn.disabled = true;
             startBtn.style.opacity = "0.5";
@@ -133,76 +135,131 @@ document.addEventListener("DOMContentLoaded", function() {
             stopBtn.style.opacity = "1";
         };
 
-        recognition.onresult = function(event) {
+        rec.onresult = function(event) {
             var interimTranscript = '';
             for (var i = event.resultIndex; i < event.results.length; ++i) {
+                var transcript = event.results[i][0].transcript;
                 if (event.results[i].isFinal) {
-                    finalTranscript += event.results[i][0].transcript + ' ';
+                    // ஏற்கனவே உள்ள உரையுடன் இடைவெளி விட்டு இணைத்தல்
+                    if (finalTranscript.length > 0 && !finalTranscript.endsWith(' ') && !finalTranscript.endsWith('\n')) {
+                        finalTranscript += ' ';
+                    }
+                    finalTranscript += transcript.trim() + ' ';
                 } else {
-                    interimTranscript += event.results[i][0].transcript;
+                    interimTranscript += transcript;
                 }
             }
             outputBox.value = finalTranscript + interimTranscript;
+            // தட்டச்சு ஆகும்போது தானாகக் கீழே நகர (Auto-scroll)
+            outputBox.scrollTop = outputBox.scrollHeight;
         };
 
-        recognition.onerror = function(event) {
-            if (event.error === 'no-speech') {
+        rec.onerror = function(event) {
+            isEngineRunning = false;
+            // அமைதியாக இருக்கும்போது (no-speech) அல்லது தற்காலிகத் துண்டிப்பின்போது நிறுத்த வேண்டாம்
+            if (event.error === 'no-speech' || event.error === 'aborted') {
                 return;
-            } else if (event.error === 'not-allowed') {
+            }
+            if (event.error === 'not-allowed') {
+                shouldBeRecording = false;
                 updateStatus(msgStore.denied, "#721c24", "#f8d7da");
-                isRecording = false;
-                startBtn.disabled = false;
-                startBtn.style.opacity = "1";
-                stopBtn.disabled = true;
-                stopBtn.style.opacity = "0.5";
+                resetButtons();
             } else if (event.error === 'network') {
                 updateStatus(msgStore.net, "#721c24", "#f8d7da");
-            } else {
-                updateStatus("Error: " + event.error, "#721c24", "#f8d7da");
             }
         };
 
-        recognition.onend = function() {
-            if (isRecording) {
-                try {
-                    recognition.lang = langSelect.value;
-                    recognition.start();
-                } catch (e) {}
+        rec.onend = function() {
+            isEngineRunning = false;
+            // பயனர் 'நிறுத்து' பொத்தானை அழுத்தாத வரை, உடனடியாக மீண்டும் தொடங்கவும்
+            if (shouldBeRecording) {
+                // இடைப்பட்ட (interim) உரை ஏதேனும் விடுபட்டிருந்தால் சேமித்துக் கொள்ள
+                finalTranscript = outputBox.value;
+                setTimeout(function() {
+                    if (shouldBeRecording && !isEngineRunning) {
+                        try {
+                            recognition.lang = langSelect.value;
+                            recognition.start();
+                        } catch (e) {
+                            recognition = createRecognitionInstance();
+                            try { recognition.start(); } catch(err) {}
+                        }
+                    }
+                }, 50); // 50ms அதிவேக மறுதொடக்கம்
             } else {
                 updateStatus(msgStore.stopped, "#383d41", "#e2e3e5");
-                startBtn.disabled = false;
-                startBtn.style.opacity = "1";
-                stopBtn.disabled = true;
-                stopBtn.style.opacity = "0.5";
+                resetButtons();
             }
         };
+
+        return rec;
+    }
+
+    function resetButtons() {
+        startBtn.disabled = false;
+        startBtn.style.opacity = "1";
+        stopBtn.disabled = true;
+        stopBtn.style.opacity = "0.5";
+    }
+
+    // பயனர் கைமுறையாகத் திருத்தினால் அதையும் ஒத்திசைக்க
+    outputBox.addEventListener('input', function() {
+        finalTranscript = outputBox.value;
+    });
+
+    if (!SpeechRecognition) {
+        updateStatus(msgStore.notsupported, "#721c24", "#f8d7da");
+        startBtn.disabled = true;
+        startBtn.style.opacity = "0.5";
+    } else {
+        recognition = createRecognitionInstance();
+
+        // Watchdog: நீண்ட இடைவெளியில் உலாவி இயந்திரத்தை முடக்கினால் தானாக உயிர்ப்பிக்க
+        watchdogTimer = setInterval(function() {
+            if (shouldBeRecording && !isEngineRunning) {
+                try {
+                    recognition = createRecognitionInstance();
+                    recognition.start();
+                } catch (e) {}
+            }
+        }, 1500);
     }
 
     startBtn.addEventListener('click', function() {
-        if (!recognition) return;
-        finalTranscript = outputBox.value ? outputBox.value.trim() + ' ' : '';
-        recognition.lang = langSelect.value;
+        if (!SpeechRecognition) return;
+        shouldBeRecording = true;
+        finalTranscript = outputBox.value;
+        if (finalTranscript.length > 0 && !finalTranscript.endsWith(' ') && !finalTranscript.endsWith('\n')) {
+            finalTranscript += ' ';
+        }
         updateStatus(msgStore.starting, "#856404", "#fff3cd");
+        if (!recognition) {
+            recognition = createRecognitionInstance();
+        }
+        recognition.lang = langSelect.value;
         try {
             recognition.start();
         } catch (err) {
             recognition.stop();
-            setTimeout(function() {
-                try { recognition.start(); } catch(e) {}
-            }, 300);
         }
     });
 
     stopBtn.addEventListener('click', function() {
-        isRecording = false;
+        shouldBeRecording = false;
         if (recognition) {
-            recognition.stop();
+            try { recognition.stop(); } catch (e) {}
         }
+        updateStatus(msgStore.stopped, "#383d41", "#e2e3e5");
+        resetButtons();
     });
 
+    // மொழியை மாற்றும்போது எந்தத் தாமதமும் இன்றி உடனடியாக மாற
     langSelect.addEventListener('change', function() {
-        if (isRecording && recognition) {
-            recognition.stop();
+        finalTranscript = outputBox.value;
+        if (shouldBeRecording && recognition) {
+            try {
+                recognition.stop(); // onend உடனடியாக 50ms-ல் புதிய மொழியுடன் தொடங்கும்
+            } catch (e) {}
         } else if (recognition) {
             recognition.lang = langSelect.value;
         }
@@ -220,7 +277,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         var selectedLang = langSelect.value;
         var ltLang = selectedLang.split('-')[0];
-        if (selectedLang === 'en-US' || selectedLang === 'en-IN') {
+        if (selectedLang === 'en-US' || selectedLang === 'en-IN' || selectedLang === 'en-GB') {
             ltLang = selectedLang;
         }
 
