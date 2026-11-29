@@ -10,22 +10,24 @@
             font-family: 'Noto Sans Tamil', sans-serif;
             background-color: #f0f2f5;
             margin: 0;
-            padding: 20px;
+            padding: 15px;
             color: #1c1e21;
         }
-        .container {
+        .voice-container {
             max-width: 800px;
             margin: 0 auto;
             background: #ffffff;
-            padding: 25px;
+            padding: 22px;
             border-radius: 12px;
             box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
         }
-        h2 {
+        .voice-title {
             text-align: center;
             color: #1a252f;
             margin-top: 0;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+            font-size: 20px;
         }
         .toolbar {
             display: flex;
@@ -51,10 +53,13 @@
             font-size: 14px;
             font-weight: bold;
             color: #28a745;
+            padding: 4px 10px;
+            border-radius: 4px;
+            background: #e8f5e9;
         }
         textarea {
             width: 100%;
-            padding: 15px;
+            padding: 14px;
             font-size: 16px;
             border: 1px solid #ced4da;
             border-radius: 8px;
@@ -75,7 +80,7 @@
             flex-wrap: wrap;
             justify-content: center;
         }
-        button {
+        .v-btn {
             padding: 10px 16px;
             font-size: 14px;
             border: none;
@@ -83,12 +88,13 @@
             cursor: pointer;
             font-weight: 600;
             color: white;
-            transition: opacity 0.2s;
+            transition: all 0.2s;
         }
-        button:hover {
+        .v-btn:hover:not(:disabled) {
             opacity: 0.9;
+            transform: translateY(-1px);
         }
-        button:disabled {
+        .v-btn:disabled {
             opacity: 0.5;
             cursor: not-allowed;
         }
@@ -99,7 +105,6 @@
         .btn-download { background-color: #17a2b8; }
         .btn-clear { background-color: #6c757d; }
 
-        /* இலக்கணப் பிழை காட்டும் பகுதி */
         #grammar-results {
             margin-top: 20px;
             padding: 15px;
@@ -119,15 +124,15 @@
         .suggestion-btn {
             background-color: #28a745;
             color: white;
+            border: none;
             padding: 4px 10px;
             font-size: 12px;
             margin: 4px 4px 0 0;
             border-radius: 4px;
+            cursor: pointer;
         }
-
-        /* பகிர்வு பகுதி */
         .share-section {
-            margin-top: 25px;
+            margin-top: 22px;
             padding-top: 15px;
             border-top: 1px dashed #ccc;
             text-align: center;
@@ -147,13 +152,13 @@
 </head>
 <body>
 
-<div class="container">
-    <h2>🎙️ பன்மொழி குரல்வழித் தட்டச்சு & இலக்கணத் திருத்தி</h2>
+<div class="voice-container">
+    <h2 class="voice-title">🎙️ பன்மொழி குரல்வழித் தட்டச்சு & இலக்கணத் திருத்தி</h2>
 
     <div class="toolbar">
         <div>
             <label for="lang-select" style="font-weight: bold; font-size: 14px;">மொழி: </label>
-            <select id="lang-select" onchange="changeLanguage()">
+            <select id="lang-select">
                 <optgroup label="முதன்மை மொழிகள்">
                     <option value="ta-IN" selected>தமிழ் (இந்தியா)</option>
                     <option value="ta-LK">தமிழ் (இலங்கை)</option>
@@ -194,35 +199,34 @@
     <textarea id="voice-output" rows="8" placeholder="மைக்ரோஃபோன் பொத்தானை அழுத்தி பேசத் தொடங்குங்கள் அல்லது நேரடியாகத் தட்டச்சு செய்யுங்கள்..."></textarea>
 
     <div class="btn-group">
-        <button id="start-btn" class="btn-start" onclick="startRecording()">🎤 பேசத் தொடங்கு</button>
-        <button id="stop-btn" class="btn-stop" onclick="stopRecording()" disabled>⏹️ நிறுத்து</button>
-        <button id="grammar-btn" class="btn-grammar" onclick="checkGrammar()">✨ இலக்கணம் சரிபார்</button>
-        <button class="btn-copy" onclick="copyText()">📋 நகலெடு</button>
-        <button class="btn-download" onclick="downloadText()">💾 பதிவிறக்கு (.txt)</button>
-        <button class="btn-clear" onclick="clearText()">🗑️ அழி</button>
+        <button type="button" id="start-btn" class="v-btn btn-start">🎤 பேசத் தொடங்கு</button>
+        <button type="button" id="stop-btn" class="v-btn btn-stop" disabled>⏹️ நிறுத்து</button>
+        <button type="button" id="grammar-btn" class="v-btn btn-grammar">✨ இலக்கணம் சரிபார்</button>
+        <button type="button" id="copy-btn" class="v-btn btn-copy">📋 நகலெடு</button>
+        <button type="button" id="download-btn" class="v-btn btn-download">💾 பதிவிறக்கு (.txt)</button>
+        <button type="button" id="clear-btn" class="v-btn btn-clear">🗑️ அழி</button>
     </div>
 
-    <!-- இலக்கணப் பிழை திருத்தப் பரிந்துரைகள் -->
     <div id="grammar-results">
         <div style="font-weight: bold; margin-bottom: 10px; color: #856404;">🔍 இலக்கண & எழுத்துப் பிழை ஆய்வு முடிவுகள்:</div>
         <div id="grammar-list"></div>
     </div>
 
-    <!-- சமூக வலைத்தள பகிர்வு -->
     <div class="share-section">
         <div class="share-title">உரையை நேரடியாகப் பகிரவும்:</div>
         <div class="btn-group" style="margin-top: 0;">
-            <button class="btn-wa" onclick="shareTo('whatsapp')">புலனம் (WhatsApp)</button>
-            <button class="btn-tg" onclick="shareTo('telegram')">டெலிகிராம் (Telegram)</button>
-            <button class="btn-li" onclick="shareTo('linkedin')">லிங்டுஇன் (LinkedIn)</button>
-            <button class="btn-fb" onclick="shareTo('facebook')">முகநூல் (Facebook)</button>
-            <button class="btn-em" onclick="shareTo('email')">மின்னஞ்சல் (Email)</button>
+            <button type="button" class="v-btn btn-wa" data-platform="whatsapp">புலனம் (WhatsApp)</button>
+            <button type="button" class="v-btn btn-tg" data-platform="telegram">டெலிகிராம் (Telegram)</button>
+            <button type="button" class="v-btn btn-li" data-platform="linkedin">லிங்டுஇன் (LinkedIn)</button>
+            <button type="button" class="v-btn btn-fb" data-platform="facebook">முகநூல் (Facebook)</button>
+            <button type="button" class="v-btn btn-em" data-platform="email">மின்னஞ்சல் (Email)</button>
         </div>
     </div>
 </div>
 
 <script>
-    let recognition;
+document.addEventListener("DOMContentLoaded", function() {
+    let recognition = null;
     let isRecording = false;
     let finalTranscript = '';
 
@@ -231,107 +235,126 @@
     const startBtn = document.getElementById('start-btn');
     const stopBtn = document.getElementById('stop-btn');
     const langSelect = document.getElementById('lang-select');
+    const grammarBtn = document.getElementById('grammar-btn');
     const grammarResults = document.getElementById('grammar-results');
     const grammarList = document.getElementById('grammar-list');
 
-    function initSpeechRecognition() {
-        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            recognition = new SpeechRecognition();
-            recognition.continuous = true;
-            recognition.interimResults = true;
-            recognition.lang = langSelect.value;
+    function updateStatus(msg, color, bg) {
+        statusText.textContent = msg;
+        statusText.style.color = color;
+        statusText.style.backgroundColor = bg;
+    }
 
-            recognition.onstart = function() {
-                isRecording = true;
-                statusText.innerHTML = "🔴 ஒலிப்பதிவு ஆகிறது... பேசுங்கள்";
-                statusText.style.color = "#dc3545";
-                startBtn.disabled = true;
-                stopBtn.disabled = false;
-            };
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-            recognition.onresult = function(event) {
-                let interimTranscript = '';
-                for (let i = event.resultIndex; i < event.results.length; ++i) {
-                    if (event.results[i].isFinal) {
-                        finalTranscript += event.results[i][0].transcript + ' ';
-                    } else {
-                        interimTranscript += event.results[i][0].transcript;
-                    }
-                }
-                outputBox.value = finalTranscript + interimTranscript;
-            };
+    if (!SpeechRecognition) {
+        updateStatus("❌ உங்கள் உலாவி குரல் தட்டச்சை ஆதரிக்கவில்லை. Chrome பயன்படுத்தவும்.", "#721c24", "#f8d7da");
+        startBtn.disabled = true;
+    } else {
+        recognition = new SpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
 
-            recognition.onerror = function(event) {
-                if (event.error === 'no-speech') return;
-                statusText.innerHTML = "பிழை: " + event.error;
-                statusText.style.color = "red";
-                stopRecording();
-            };
-
-            recognition.onend = function() {
-                if (isRecording) {
-                    try {
-                        recognition.lang = langSelect.value;
-                        recognition.start();
-                    } catch (e) {}
-                } else {
-                    statusText.innerHTML = "நிறுத்தப்பட்டது.";
-                    statusText.style.color = "#666";
-                    startBtn.disabled = false;
-                    stopBtn.disabled = true;
-                }
-            };
-        } else {
-            statusText.innerHTML = "உங்கள் உலாவி ஆதரிக்கவில்லை. Chrome பயன்படுத்தவும்.";
+        recognition.onstart = function() {
+            isRecording = true;
+            updateStatus("🔴 ஒலிப்பதிவு ஆகிறது... பேசுங்கள்", "#dc3545", "#f8d7da");
             startBtn.disabled = true;
-        }
-    }
+            stopBtn.disabled = false;
+        };
 
-    initSpeechRecognition();
-
-    function startRecording() {
-        if (recognition) {
-            finalTranscript = outputBox.value ? outputBox.value.trim() + ' ' : '';
-            recognition.lang = langSelect.value;
-            try {
-                recognition.start();
-            } catch (e) {
-                recognition.stop();
+        recognition.onresult = function(event) {
+            let interimTranscript = '';
+            for (let i = event.resultIndex; i < event.results.length; ++i) {
+                if (event.results[i].isFinal) {
+                    finalTranscript += event.results[i][0].transcript + ' ';
+                } else {
+                    interimTranscript += event.results[i][0].transcript;
+                }
             }
-        }
+            outputBox.value = finalTranscript + interimTranscript;
+        };
+
+        recognition.onerror = function(event) {
+            if (event.error === 'no-speech') {
+                return;
+            } else if (event.error === 'not-allowed') {
+                updateStatus("⚠️ மைக்ரோஃபோன் அனுமதி மறுக்கப்பட்டுள்ளது! உலாவியில் அனுமதி அளிக்கவும்.", "#721c24", "#f8d7da");
+                isRecording = false;
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+            } else if (event.error === 'network') {
+                updateStatus("⚠️ இணைய இணைப்புப் பிழை (Network Error).", "#721c24", "#f8d7da");
+            } else {
+                updateStatus("⚠️ பிழை: " + event.error, "#721c24", "#f8d7da");
+            }
+        };
+
+        recognition.onend = function() {
+            if (isRecording) {
+                try {
+                    recognition.lang = langSelect.value;
+                    recognition.start();
+                } catch (e) {
+                    console.log("Restarting...", e);
+                }
+            } else {
+                updateStatus("⏹️ நிறுத்தப்பட்டது.", "#383d41", "#e2e3e5");
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+            }
+        };
     }
 
-    function stopRecording() {
+    // பேசத் தொடங்கு பொத்தான்
+    startBtn.addEventListener('click', function() {
+        if (!recognition) {
+            alert("உங்கள் உலாவியில் குரல் அறிதல் வசதி இல்லை!");
+            return;
+        }
+        finalTranscript = outputBox.value ? outputBox.value.trim() + ' ' : '';
+        recognition.lang = langSelect.value;
+        updateStatus("⏳ மைக்ரோஃபோன் தொடங்குகிறது...", "#856404", "#fff3cd");
+        try {
+            recognition.start();
+        } catch (err) {
+            // ஏற்கனவே இயங்கிக்கொண்டிருந்தால் நிறுத்தி மீண்டும் தொடங்க
+            recognition.stop();
+            setTimeout(() => {
+                try { recognition.start(); } catch(e) {}
+            }, 300);
+        }
+    });
+
+    // நிறுத்து பொத்தான்
+    stopBtn.addEventListener('click', function() {
+        isRecording = false;
         if (recognition) {
-            isRecording = false;
             recognition.stop();
         }
-    }
+    });
 
-    function changeLanguage() {
-        if (isRecording) {
-            recognition.stop();
+    // மொழி மாற்றம்
+    langSelect.addEventListener('change', function() {
+        if (isRecording && recognition) {
+            recognition.stop(); // onend வழியாகப் புதிய மொழியுடன் தொடங்கும்
         } else if (recognition) {
             recognition.lang = langSelect.value;
         }
-    }
+    });
 
-    // இலக்கணப் பிழை சரிபார்க்கும் செயல்பாடு (LanguageTool API)
-    async function checkGrammar() {
+    // இலக்கணம் சரிபார்
+    grammarBtn.addEventListener('click', async function() {
         const text = outputBox.value.trim();
         if (!text) {
             alert("சரிபார்க்க முதலில் உரையை உள்ளிடவும்!");
             return;
         }
 
-        const grammarBtn = document.getElementById('grammar-btn');
-        grammarBtn.innerHTML = "⏳ சரிபார்க்கப்படுகிறது...";
+        grammarBtn.textContent = "⏳ சரிபார்க்கப்படுகிறது...";
         grammarBtn.disabled = true;
 
-        // LanguageTool ஆதரிக்கும் மொழிக் குறியீட்டைப் பெறுதல்
         let selectedLang = langSelect.value;
-        let ltLang = selectedLang.split('-')[0]; 
+        let ltLang = selectedLang.split('-')[0];
         if (selectedLang === 'en-US' || selectedLang === 'en-IN') {
             ltLang = selectedLang;
         }
@@ -339,9 +362,7 @@
         try {
             const response = await fetch('https://api.languagetool.org/v2/check', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: `text=${encodeURIComponent(text)}&language=${ltLang}`
             });
 
@@ -354,38 +375,105 @@
                     const wrongWord = text.substr(match.offset, match.length);
                     const itemDiv = document.createElement('div');
                     itemDiv.className = 'grammar-item';
-                    
-                    let suggestionsHTML = '';
+
+                    const titleDiv = document.createElement('div');
+                    titleDiv.innerHTML = `<strong>பிழை ${index + 1}:</strong> "<span style="color:red;">${wrongWord}</span>" — ${match.message}`;
+                    itemDiv.appendChild(titleDiv);
+
+                    const sugDiv = document.createElement('div');
+                    sugDiv.style.marginTop = '5px';
+                    sugDiv.textContent = 'பரிந்துரைகள்: ';
+
                     if (match.replacements && match.replacements.length > 0) {
                         match.replacements.slice(0, 4).forEach(rep => {
-                            suggestionsHTML += `<button class="suggestion-btn" onclick="applyCorrection('${wrongWord.replace(/'/g, "\\'")}', '${rep.value.replace(/'/g, "\\'")}')">${rep.value}</button>`;
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'suggestion-btn';
+                            btn.textContent = rep.value;
+                            btn.addEventListener('click', function() {
+                                outputBox.value = outputBox.value.replace(wrongWord, rep.value);
+                                finalTranscript = outputBox.value + ' ';
+                                grammarBtn.click();
+                            });
+                            sugDiv.appendChild(btn);
                         });
+                    } else {
+                        sugDiv.textContent += 'பரிந்துரை இல்லை';
                     }
 
-                    itemDiv.innerHTML = `
-                        <div><strong>பிழை ${index + 1}:</strong> "<span style="color:red;">${wrongWord}</span>" — ${match.message}</div>
-                        <div style="margin-top:5px;">பரிந்துரைகள்: ${suggestionsHTML || 'பரிந்துரை இல்லை'}</div>
-                    `;
+                    itemDiv.appendChild(sugDiv);
                     grammarList.appendChild(itemDiv);
                 });
             } else {
-                grammarList.innerHTML = `<div style="color: #155724; font-weight: bold;">✅ இலக்கணப் பிழைகள் எதுவும் கண்டறியப்படவில்லை! (அல்லது இந்த மொழிக்கு முழுமையான இலக்கண ஆதரவு இல்லை).</div>`;
+                grammarList.innerHTML = `<div style="color: #155724; font-weight: bold;">✅ இலக்கணப் பிழைகள் எதுவும் கண்டறியப்படவில்லை!</div>`;
             }
         } catch (error) {
             alert("இலக்கணச் சரிபார்ப்பில் பிழை ஏற்பட்டது. இணைய இணைப்பைச் சரிபார்க்கவும்.");
         } finally {
-            grammarBtn.innerHTML = "✨ இலக்கணம் சரிபார்";
+            grammarBtn.textContent = "✨ இலக்கணம் சரிபார்";
             grammarBtn.disabled = false;
         }
-    }
+    });
 
-    function applyCorrection(wrongWord, correctWord) {
-        outputBox.value = outputBox.value.replace(wrongWord, correctWord);
-        finalTranscript = outputBox.value + ' ';
-        checkGrammar(); // திருத்திய பின் மீண்டும் சரிபார்க்க
-    }
-
-    function copyText() {
+    // நகலெடு
+    document.getElementById('copy-btn').addEventListener('click', function() {
         const text = outputBox.value.trim();
-        if (!text) {
-            alert("
+        if (!text) { alert("நகலெடுக்க உரை எதுவும் இல்லை!"); return; }
+        navigator.clipboard.writeText(text).then(() => {
+            alert("உரை வெற்றிகரமாக நகலெடுக்கப்பட்டது!");
+        });
+    });
+
+    // பதிவிறக்கு
+    document.getElementById('download-btn').addEventListener('click', function() {
+        const text = outputBox.value.trim();
+        if (!text) { alert("பதிவிறக்க உரை எதுவும் இல்லை!"); return; }
+        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "voice-typing-document.txt";
+        link.click();
+    });
+
+    // அழி
+    document.getElementById('clear-btn').addEventListener('click', function() {
+        outputBox.value = "";
+        finalTranscript = "";
+        grammarResults.style.display = "none";
+    });
+
+    // சமூக வலைத்தள பகிர்வு
+    document.querySelectorAll('[data-platform]').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const platform = this.getAttribute('data-platform');
+            const text = outputBox.value.trim();
+            if (!text) { alert("பகிர்வதற்கு முதலில் உரையைத் தட்டச்சு செய்யவும்!"); return; }
+            
+            const encodedText = encodeURIComponent(text);
+            const pageUrl = encodeURIComponent(window.location.href);
+            let shareUrl = "";
+
+            if (platform === 'whatsapp') {
+                shareUrl = `https://api.whatsapp.com/send?text=${encodedText}`;
+            } else if (platform === 'telegram') {
+                shareUrl = `https://t.me/share/url?url=${pageUrl}&text=${encodedText}`;
+            } else if (platform === 'linkedin') {
+                navigator.clipboard.writeText(text);
+                alert("உரை நகலெடுக்கப்பட்டது (Copied). லிங்டுஇன் பக்கத்தில் ஒட்டிப் (Paste) பகிரவும்.");
+                shareUrl = `https://www.linkedin.com/feed/?shareActive=true`;
+            } else if (platform === 'facebook') {
+                navigator.clipboard.writeText(text);
+                alert("உரை நகலெடுக்கப்பட்டது (Copied). முகநூல் பதிவில் ஒட்டிப் (Paste) பகிரவும்.");
+                shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
+            } else if (platform === 'email') {
+                shareUrl = `mailto:?subject=${encodeURIComponent("குரல்வழித் தட்டச்சுக் குறிப்பு")}&body=${encodedText}`;
+            }
+
+            if (shareUrl) window.open(shareUrl, '_blank');
+        });
+    });
+});
+</script>
+
+</body>
+</html>
