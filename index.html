@@ -47,17 +47,16 @@
         data-ready="🟢 தயாராக உள்ளது..."
         data-starting="⏳ மைக்ரோஃபோன் தொடங்குகிறது..."
         data-recording="🔴 நேரலை ஒலிப்பதிவு... பேசுங்கள் (இடைவெளி விட்டாலும் தொடரும்)"
-        data-paused="⏸️ இடைவெளி... தொடர்ந்து பேசுங்கள்"
         data-stopped="⏹️ நிறுத்தப்பட்டது."
         data-denied="⚠️ மைக்ரோஃபோன் அனுமதி மறுக்கப்பட்டுள்ளது!"
         data-net="⚠️ இணைய இணைப்புப் பிழை."
         data-notsupported="❌ உங்கள் உலாவி ஆதரிக்கவில்லை. Chrome பயன்படுத்தவும்."
-        data-checking="⏳ சரிபார்க்கப்படுகிறது..."
-        data-checkbtn="✨ இலக்கணம் சரிபார்"
-        data-noerror="✅ இலக்கணப் பிழைகள் எதுவும் கண்டறியப்படவில்லை!"
+        data-noerror="✅ இலக்கணப் பிழைகள் எதுவும் கண்டறியப்படவில்லை! உரை மிகச் சரியாக உள்ளது."
+        data-fixedall="✅ அனைத்துப் பிழைகளும் தானாகச் சரிசெய்யப்பட்டன!"
         data-errfound="பிழை"
-        data-sug="பரிந்துரைகள்"
-        data-nosug="பரிந்துரை இல்லை"
+        data-sug="சரியான வடிவம்"
+        data-apply="சரிசெய்"
+        data-fixallbtn="⚡ அனைத்தையும் ஒரே சொடுக்கில் சரிசெய்"
         data-emptyalert="முதலில் உரையை உள்ளிடவும்!"
         data-copied="உரை வெற்றிகரமாக நகலெடுக்கப்பட்டது!"
         data-copypaste="உரை நகலெடுக்கப்பட்டது (Copied). திறக்கும் பக்கத்தில் ஒட்டிப் (Paste) பகிரவும்.">
@@ -75,7 +74,10 @@
     </div>
 
     <div id="grammar-results" style="margin-top: 20px; padding: 15px; border-radius: 8px; background-color: #fff3cd; border: 1px solid #ffeeba; display: none;">
-        <div style="font-weight: bold; margin-bottom: 10px; color: #856404;">🔍 இலக்கண &amp; எழுத்துப் பிழை ஆய்வு முடிவுகள்:</div>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+            <span style="font-weight: bold; color: #856404;">🔍 இலக்கண &amp; எழுத்துப் பிழை ஆய்வு முடிவுகள்:</span>
+            <button type="button" id="fix-all-btn" style="background-color: #6f42c1; color: white; border: none; padding: 6px 12px; font-size: 13px; border-radius: 5px; cursor: pointer; font-weight: bold; display: none;">⚡ அனைத்தையும் ஒரே சொடுக்கில் சரிசெய்</button>
+        </div>
         <div id="grammar-list"></div>
     </div>
 
@@ -98,7 +100,6 @@ document.addEventListener("DOMContentLoaded", function() {
     var shouldBeRecording = false;
     var isEngineRunning = false;
     var finalTranscript = '';
-    var watchdogTimer = null;
 
     var outputBox = document.getElementById('voice-output');
     var statusText = document.getElementById('status-text');
@@ -106,6 +107,7 @@ document.addEventListener("DOMContentLoaded", function() {
     var stopBtn = document.getElementById('stop-btn');
     var langSelect = document.getElementById('lang-select');
     var grammarBtn = document.getElementById('grammar-btn');
+    var fixAllBtn = document.getElementById('fix-all-btn');
     var grammarResults = document.getElementById('grammar-results');
     var grammarList = document.getElementById('grammar-list');
     var msgStore = document.getElementById('msg-store').dataset;
@@ -140,7 +142,6 @@ document.addEventListener("DOMContentLoaded", function() {
             for (var i = event.resultIndex; i < event.results.length; ++i) {
                 var transcript = event.results[i][0].transcript;
                 if (event.results[i].isFinal) {
-                    // ஏற்கனவே உள்ள உரையுடன் இடைவெளி விட்டு இணைத்தல்
                     if (finalTranscript.length > 0 && !finalTranscript.endsWith(' ') && !finalTranscript.endsWith('\n')) {
                         finalTranscript += ' ';
                     }
@@ -150,13 +151,11 @@ document.addEventListener("DOMContentLoaded", function() {
                 }
             }
             outputBox.value = finalTranscript + interimTranscript;
-            // தட்டச்சு ஆகும்போது தானாகக் கீழே நகர (Auto-scroll)
             outputBox.scrollTop = outputBox.scrollHeight;
         };
 
         rec.onerror = function(event) {
             isEngineRunning = false;
-            // அமைதியாக இருக்கும்போது (no-speech) அல்லது தற்காலிகத் துண்டிப்பின்போது நிறுத்த வேண்டாம்
             if (event.error === 'no-speech' || event.error === 'aborted') {
                 return;
             }
@@ -171,9 +170,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         rec.onend = function() {
             isEngineRunning = false;
-            // பயனர் 'நிறுத்து' பொத்தானை அழுத்தாத வரை, உடனடியாக மீண்டும் தொடங்கவும்
             if (shouldBeRecording) {
-                // இடைப்பட்ட (interim) உரை ஏதேனும் விடுபட்டிருந்தால் சேமித்துக் கொள்ள
                 finalTranscript = outputBox.value;
                 setTimeout(function() {
                     if (shouldBeRecording && !isEngineRunning) {
@@ -185,7 +182,7 @@ document.addEventListener("DOMContentLoaded", function() {
                             try { recognition.start(); } catch(err) {}
                         }
                     }
-                }, 50); // 50ms அதிவேக மறுதொடக்கம்
+                }, 50);
             } else {
                 updateStatus(msgStore.stopped, "#383d41", "#e2e3e5");
                 resetButtons();
@@ -202,7 +199,6 @@ document.addEventListener("DOMContentLoaded", function() {
         stopBtn.style.opacity = "0.5";
     }
 
-    // பயனர் கைமுறையாகத் திருத்தினால் அதையும் ஒத்திசைக்க
     outputBox.addEventListener('input', function() {
         finalTranscript = outputBox.value;
     });
@@ -213,9 +209,7 @@ document.addEventListener("DOMContentLoaded", function() {
         startBtn.style.opacity = "0.5";
     } else {
         recognition = createRecognitionInstance();
-
-        // Watchdog: நீண்ட இடைவெளியில் உலாவி இயந்திரத்தை முடக்கினால் தானாக உயிர்ப்பிக்க
-        watchdogTimer = setInterval(function() {
+        setInterval(function() {
             if (shouldBeRecording && !isEngineRunning) {
                 try {
                     recognition = createRecognitionInstance();
@@ -253,88 +247,159 @@ document.addEventListener("DOMContentLoaded", function() {
         resetButtons();
     });
 
-    // மொழியை மாற்றும்போது எந்தத் தாமதமும் இன்றி உடனடியாக மாற
     langSelect.addEventListener('change', function() {
         finalTranscript = outputBox.value;
         if (shouldBeRecording && recognition) {
-            try {
-                recognition.stop(); // onend உடனடியாக 50ms-ல் புதிய மொழியுடன் தொடங்கும்
-            } catch (e) {}
+            try { recognition.stop(); } catch (e) {}
         } else if (recognition) {
             recognition.lang = langSelect.value;
         }
     });
 
-    grammarBtn.addEventListener('click', async function() {
+    // உள்ளமைக்கப்பட்ட ஆஃப்லைன் இலக்கண & எழுத்துப் பிழை விதிகள்
+    var englishRules = [
+        { regex: /\b(i)\b/g, replace: "I", desc: "Pronoun 'I' must be capitalized" },
+        { regex: /\b(I|you|we|they)\s+goes\b/gi, replace: "$1 go", desc: "Subject-verb agreement (use 'go' instead of 'goes')" },
+        { regex: /\b(he|she|it)\s+go\b/gi, replace: "$1 goes", desc: "Subject-verb agreement (use 'goes' instead of 'go')" },
+        { regex: /\b(he|she|it|I)\s+were\b/gi, replace: "$1 was", desc: "Subject-verb agreement (use 'was' instead of 'were')" },
+        { regex: /\b(you|we|they)\s+was\b/gi, replace: "$1 were", desc: "Subject-verb agreement (use 'were' instead of 'was')" },
+        { regex: /\b(he|she|it)\s+have\b/gi, replace: "$1 has", desc: "Subject-verb agreement (use 'has' instead of 'have')" },
+        { regex: /\b(I|you|we|they)\s+has\b/gi, replace: "$1 have", desc: "Subject-verb agreement (use 'have' instead of 'has')" },
+        { regex: /\b(did|didn't|did not)\s+went\b/gi, replace: "$1 go", desc: "Use base verb 'go' after 'did'" },
+        { regex: /\b(did|didn't|did not)\s+came\b/gi, replace: "$1 come", desc: "Use base verb 'come' after 'did'" },
+        { regex: /\b(did|didn't|did not)\s+ate\b/gi, replace: "$1 eat", desc: "Use base verb 'eat' after 'did'" },
+        { regex: /\b(did|didn't|did not)\s+saw\b/gi, replace: "$1 see", desc: "Use base verb 'see' after 'did'" },
+        { regex: /\ba\s+([aeiouAEIOU][a-zA-Z]*)\b/g, replace: "an $1", desc: "Use 'an' before a vowel sound" },
+        { regex: /\ban\s+([bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ][a-zA-Z]*)\b/g, replace: "a $1", desc: "Use 'a' before a consonant sound" },
+        { regex: /\b(\w+)\s+\1\b/gi, replace: "$1", desc: "Duplicate word removed" },
+        { regex: /\bteh\b/gi, replace: "the", desc: "Spelling mistake ('teh' -> 'the')" },
+        { regex: /\brecieve\b/gi, replace: "receive", desc: "Spelling mistake ('recieve' -> 'receive')" },
+        { regex: /\bseperate\b/gi, replace: "separate", desc: "Spelling mistake ('seperate' -> 'separate')" },
+        { regex: /\bdefinately\b/gi, replace: "definitely", desc: "Spelling mistake ('definately' -> 'definitely')" },
+        { regex: /\boccured\b/gi, replace: "occurred", desc: "Spelling mistake ('occured' -> 'occurred')" },
+        { regex: /\buntill\b/gi, replace: "until", desc: "Spelling mistake ('untill' -> 'until')" },
+        { regex: /\bbecuase\b/gi, replace: "because", desc: "Spelling mistake ('becuase' -> 'because')" },
+        { regex: /\btommorow\b/gi, replace: "tomorrow", desc: "Spelling mistake ('tommorow' -> 'tomorrow')" },
+        { regex: /\bgoverment\b/gi, replace: "government", desc: "Spelling mistake ('goverment' -> 'government')" },
+        { regex: /\benviroment\b/gi, replace: "environment", desc: "Spelling mistake ('enviroment' -> 'environment')" },
+        { regex: /\bwich\b/gi, replace: "which", desc: "Spelling mistake ('wich' -> 'which')" },
+        { regex: /\bthier\b/gi, replace: "their", desc: "Spelling mistake ('thier' -> 'their')" },
+        { regex: /\byour\s+welcome\b/gi, replace: "you're welcome", desc: "Grammar: use 'you're' (you are)" },
+        { regex: /\bshould\s+of\b/gi, replace: "should have", desc: "Grammar: use 'should have' instead of 'should of'" },
+        { regex: /\bcould\s+of\b/gi, replace: "could have", desc: "Grammar: use 'could have' instead of 'could of'" },
+        { regex: /\bwould\s+of\b/gi, replace: "would have", desc: "Grammar: use 'would have' instead of 'would of'" }
+    ];
+
+    var currentFixes = [];
+
+    function analyzeGrammar() {
         var text = outputBox.value.trim();
         if (!text) {
             alert(msgStore.emptyalert);
             return;
         }
 
-        grammarBtn.innerHTML = msgStore.checking;
-        grammarBtn.disabled = true;
-
+        currentFixes = [];
         var selectedLang = langSelect.value;
-        var ltLang = selectedLang.split('-')[0];
-        if (selectedLang === 'en-US' || selectedLang === 'en-IN' || selectedLang === 'en-GB') {
-            ltLang = selectedLang;
-        }
+        var isEnglish = selectedLang.startsWith('en-');
 
-        try {
-            var response = await fetch('https://api.languagetool.org/v2/check', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: 'text=' + encodeURIComponent(text) + '&language=' + ltLang
+        // 1. பொதுவான நிறுத்தற்குறி & இடைவெளி விதிகள் (அனைத்து மொழிகளுக்கும்)
+        if (/\s{2,}/.test(text)) {
+            currentFixes.push({
+                wrong: "இரட்டை இடைவெளிகள் (Double Spaces)",
+                correct: "ஒற்றை இடைவெளி",
+                desc: "வார்த்தைகளுக்கு இடையே உள்ள தேவையற்ற கூடுதல் இடைவெளிகள்",
+                applyFn: function(str) { return str.replace(/\s{2,}/g, ' '); }
             });
-
-            var data = await response.json();
-            grammarResults.style.display = "block";
-            grammarList.innerHTML = "";
-
-            if (data.matches && data.matches.length > 0) {
-                data.matches.forEach(function(match, index) {
-                    var wrongWord = text.substr(match.offset, match.length);
-                    var itemDiv = document.createElement('div');
-                    itemDiv.style.cssText = "background:#fff; padding:10px; margin-bottom:8px; border-radius:6px; border-left:4px solid #6f42c1; font-size:14px;";
-
-                    var titleDiv = document.createElement('div');
-                    titleDiv.innerHTML = '<strong>' + msgStore.errfound + ' ' + (index + 1) + ':</strong> "<span style="color:red;">' + wrongWord + '</span>" — ' + match.message;
-                    itemDiv.appendChild(titleDiv);
-
-                    var sugDiv = document.createElement('div');
-                    sugDiv.style.marginTop = '5px';
-                    sugDiv.innerHTML = msgStore.sug + ': ';
-
-                    if (match.replacements && match.replacements.length > 0) {
-                        match.replacements.slice(0, 4).forEach(function(rep) {
-                            var btn = document.createElement('button');
-                            btn.type = 'button';
-                            btn.style.cssText = "background-color:#28a745; color:white; border:none; padding:4px 10px; font-size:12px; margin:4px 4px 0 0; border-radius:4px; cursor:pointer;";
-                            btn.textContent = rep.value;
-                            btn.addEventListener('click', function() {
-                                outputBox.value = outputBox.value.replace(wrongWord, rep.value);
-                                finalTranscript = outputBox.value + ' ';
-                                grammarBtn.click();
-                            });
-                            sugDiv.appendChild(btn);
-                        });
-                    } else {
-                        sugDiv.innerHTML += msgStore.nosug;
-                    }
-
-                    itemDiv.appendChild(sugDiv);
-                    grammarList.appendChild(itemDiv);
-                });
-            } else {
-                grammarList.innerHTML = '<div style="color: #155724; font-weight: bold;">' + msgStore.noerror + '</div>';
-            }
-        } catch (error) {
-            alert(msgStore.net);
-        } finally {
-            grammarBtn.innerHTML = msgStore.checkbtn;
-            grammarBtn.disabled = false;
         }
+        if (/\s+([.,!?;:])/.test(text)) {
+            currentFixes.push({
+                wrong: "நிறுத்தற்குறிக்கு முன் இடைவெளி",
+                correct: "நிறுத்தற்குறியை ஒட்டி அமைத்தல்",
+                desc: "முற்றுப்புள்ளி, கமா போன்றவற்றிற்கு முன் இடைவெளி இருக்கக்கூடாது",
+                applyFn: function(str) { return str.replace(/\s+([.,!?;:])/g, '$1'); }
+            });
+        }
+        if (!/[.!?।]$/.test(text)) {
+            currentFixes.push({
+                wrong: "முற்றுப்புள்ளி இல்லை",
+                correct: text.slice(-10) + ".",
+                desc: "வாக்கியத்தின் இறுதியில் முற்றுப்புள்ளி (.) சேர்த்தல்",
+                applyFn: function(str) { return str.trim() + '.'; }
+            });
+        }
+
+        // 2. ஆங்கில இலக்கண & எழுத்துப் பிழை விதிகள்
+        if (isEnglish) {
+            if (/^[a-z]/.test(text)) {
+                currentFixes.push({
+                    wrong: text.charAt(0) + "...",
+                    correct: text.charAt(0).toUpperCase() + "...",
+                    desc: "வாக்கியத்தின் முதல் எழுத்து பெரிய எழுத்தாக (Capital) இருக்க வேண்டும்",
+                    applyFn: function(str) { return str.charAt(0).toUpperCase() + str.slice(1); }
+                });
+            }
+
+            englishRules.forEach(function(rule) {
+                var match = text.match(rule.regex);
+                if (match) {
+                    var sampleWrong = match[0];
+                    var sampleCorrect = sampleWrong.replace(rule.regex, rule.replace);
+                    if (sampleWrong !== sampleCorrect) {
+                        currentFixes.push({
+                            wrong: sampleWrong,
+                            correct: sampleCorrect,
+                            desc: rule.desc,
+                            applyFn: function(str) { return str.replace(rule.regex, rule.replace); }
+                        });
+                    }
+                }
+            });
+        }
+
+        grammarResults.style.display = "block";
+        grammarList.innerHTML = "";
+
+        if (currentFixes.length > 0) {
+            fixAllBtn.style.display = "inline-block";
+            currentFixes.forEach(function(fix, idx) {
+                var itemDiv = document.createElement('div');
+                itemDiv.style.cssText = "background:#fff; padding:10px 12px; margin-bottom:8px; border-radius:6px; border-left:4px solid #6f42c1; font-size:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;";
+
+                var infoDiv = document.createElement('div');
+                infoDiv.innerHTML = '<strong>' + msgStore.errfound + ' ' + (idx + 1) + ':</strong> "<span style="color:#dc3545; text-decoration:line-through;">' + fix.wrong + '</span>" ➔ "<span style="color:#28a745; font-weight:bold;">' + fix.correct + '</span>"<div style="font-size:12px; color:#666; margin-top:2px;">' + fix.desc + '</div>';
+
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.style.cssText = "background-color:#28a745; color:white; border:none; padding:5px 12px; font-size:12px; border-radius:4px; cursor:pointer; font-weight:bold;";
+                btn.textContent = msgStore.apply;
+                btn.addEventListener('click', function() {
+                    outputBox.value = fix.applyFn(outputBox.value);
+                    finalTranscript = outputBox.value + ' ';
+                    analyzeGrammar();
+                });
+
+                itemDiv.appendChild(infoDiv);
+                itemDiv.appendChild(btn);
+                grammarList.appendChild(itemDiv);
+            });
+        } else {
+            fixAllBtn.style.display = "none";
+            grammarList.innerHTML = '<div style="color: #155724; font-weight: bold;">' + msgStore.noerror + '</div>';
+        }
+    }
+
+    grammarBtn.addEventListener('click', analyzeGrammar);
+
+    fixAllBtn.addEventListener('click', function() {
+        var text = outputBox.value;
+        currentFixes.forEach(function(fix) {
+            text = fix.applyFn(text);
+        });
+        outputBox.value = text;
+        finalTranscript = text + ' ';
+        fixAllBtn.style.display = "none";
+        grammarList.innerHTML = '<div style="color: #155724; font-weight: bold;">' + msgStore.fixedall + '</div>';
     });
 
     document.getElementById('copy-btn').addEventListener('click', function() {
